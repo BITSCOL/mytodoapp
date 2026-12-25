@@ -186,7 +186,7 @@ jobs:
           eval "$(ssh-agent -s)"
           echo "$SSH_PRIVATE_KEY" | ssh-add -
           mkdir -p ~/.ssh
-          ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts
+          ssh-keyscan "$SERVER_IP" >> ~/.ssh/known_hosts # no -H: Kamal can't read hashed entries
 
           # --skip-push: don't build; the server pulls the image build_image pushed
           bin/kamal "$KAMAL_COMMAND" --skip-push
